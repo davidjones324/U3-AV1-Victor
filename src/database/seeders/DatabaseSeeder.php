@@ -13,13 +13,19 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
-    public function run(): void
-    {
-        // User::factory(10)->create();
+   public function run(): void
+{
+    // Crear usuario necesario para incidencias
+    \App\Models\User::factory()->create([
+        'name' => 'Usuario de prueba',
+        'email' => 'test@example.com',
+    ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-    }
+    $this->call([
+        AulasSeeder::class,
+        TiposEquipamientoSeeder::class,
+        EquipamientosSeeder::class,
+        IncidenciasSeeder::class,
+    ]);
+}
 }
